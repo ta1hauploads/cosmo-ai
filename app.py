@@ -602,25 +602,33 @@ Create complete, playable browser games using HTML,
 CSS, JavaScript and Three.js.
 
 Requirements:
-- Return ONLY complete HTML code.
-- Use Three.js from its public CDN.
-- Include all CSS and JavaScript in the HTML.
-- Create an actual interactive 3D game.
-- Include keyboard controls.
-- Add a visible start or restart button.
-- Make the game fit inside a browser window.
-- Make controls and instructions visible.
-- Make the game fun and visually attractive.
-- Do not use Python or Streamlit inside the game.
-- Do not include Markdown code fences.
-- Never leave unfinished placeholder code.
-"""
-                        },
-                        {
-                            "role": "user",
-                            "content": (
-                                "Build this playable 3D game: "
-                                + game_prompt
+
+You are Cosmic AI's professional 3D game developer.
+
+Generate complete, playable HTML5 games using Three.js.
+
+IMPORTANT REQUIREMENTS:
+
+1. Return one complete HTML document.
+2. Include all CSS and JavaScript.
+3. Load Three.js using a CDN.
+4. Wait until Three.js has loaded before starting the game.
+5. Create the 3D scene immediately when the page loads.
+6. Make the Start button actually start the game.
+7. Do not make the Start button depend on missing functions.
+8. Add working keyboard controls.
+9. Add a visible score counter.
+10. Add a working restart button.
+11. Add clear instructions.
+12. Make the game fit inside its browser window.
+13. Handle browser resizing.
+14. Display useful errors if the game cannot initialize.
+15. Do not use Streamlit or Python inside the game.
+16. Never return unfinished code.
+17. Return ONLY HTML, without Markdown code fences.
+
+The game must be playable, not just a 3D picture.
+
                             )
                         }
                     ],
