@@ -6,9 +6,9 @@ import streamlit.components.v1 as components
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# =====================================
+# =========================================
 # PAGE SETTINGS
-# =====================================
+# =========================================
 
 st.set_page_config(
     page_title="Cosmic AI",
@@ -16,9 +16,9 @@ st.set_page_config(
     layout="wide"
 )
 
-# =====================================
-# API CONNECTION
-# =====================================
+# =========================================
+# GROQ CONNECTION
+# =========================================
 
 load_dotenv()
 
@@ -31,7 +31,7 @@ if not api_key:
         api_key = None
 
 if not api_key:
-    st.error("Groq API key not found. Check Streamlit Secrets.")
+    st.error("Groq API key not found. Check your Streamlit Secrets.")
     st.stop()
 
 client = OpenAI(
@@ -41,9 +41,9 @@ client = OpenAI(
 
 MODEL = "openai/gpt-oss-20b"
 
-# =====================================
+# =========================================
 # SESSION STATE
-# =====================================
+# =========================================
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -54,33 +54,51 @@ if "game_code" not in st.session_state:
 if "game_prompt" not in st.session_state:
     st.session_state.game_prompt = ""
 
-# =====================================
-# AI INSTRUCTIONS
-# =====================================
+# =========================================
+# COSMIC AI PERSONALITY
+# =========================================
 
 SYSTEM_PROMPT = """
-You are Cosmic AI, a friendly and intelligent AI assistant.
+You are Cosmic AI.
 
-If someone asks who created you, say:
-"I was created by Talha
+You are a friendly, intelligent and creative AI assistant.
+
+You can help with:
+- Questions
+- Coding
+- Ideas
+- Learning
+- Creative projects
+- Game development
+
+If asked who created you, say:
+"I was created by the creator of Cosmic AI!"
+
 Never claim GPT-4 created you.
 
-Be helpful, creative and friendly.
+Be friendly, natural and helpful.
 """
 
-# =====================================
+# =========================================
 # PURPLE THEME
-# =====================================
+# =========================================
 
 st.markdown("""
 <style>
+
 .stApp {
-    background: linear-gradient(135deg,#160B35,#29104F,#40166B);
+    background: linear-gradient(
+        135deg,
+        #160B35,
+        #29104F,
+        #40166B
+    );
     color: white;
 }
 
 [data-testid="stSidebar"] {
     background: #100824;
+    border-right: 1px solid #8653D6;
 }
 
 [data-testid="stSidebar"] * {
@@ -88,19 +106,21 @@ st.markdown("""
 }
 
 [data-testid="stChatMessage"] {
-    background: white;
+    background: white !important;
     border: 2px solid #D8C5FF;
     border-radius: 18px;
     padding: 16px;
 }
 
 [data-testid="stChatMessage"] p,
-[data-testid="stChatMessage"] span {
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] strong {
     color: black !important;
 }
 
 [data-testid="stChatInput"] {
-    background: #251342;
+    background: #251342 !important;
     border: 2px solid #A36BFF;
     border-radius: 18px;
 }
@@ -108,11 +128,16 @@ st.markdown("""
 [data-testid="stChatInput"] textarea {
     color: white !important;
     -webkit-text-fill-color: white !important;
+    caret-color: white !important;
 }
 
 .stButton > button {
-    background: linear-gradient(90deg,#873FE0,#4D55DB);
-    color: white;
+    background: linear-gradient(
+        90deg,
+        #873FE0,
+        #4D55DB
+    ) !important;
+    color: white !important;
     border: 1px solid #B58AFF;
     border-radius: 14px;
     font-weight: bold;
@@ -120,27 +145,29 @@ st.markdown("""
 
 .welcome {
     text-align: center;
-    padding: 35px 10px;
+    padding: 40px 10px;
 }
 
 .welcome h1 {
     color: #D9B8FF;
-    font-size: 50px;
+    font-size: 52px;
+    font-weight: 900;
     text-shadow: 0 0 25px #A45BFF;
 }
 
 .game-heading {
     text-align: center;
     color: #D9B8FF;
-    font-size: 35px;
+    font-size: 36px;
     font-weight: bold;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
-# =====================================
+# =========================================
 # SIDEBAR
-# =====================================
+# =========================================
 
 with st.sidebar:
 
@@ -159,33 +186,36 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### ✨ Features")
+    st.markdown("### ✨ FEATURES")
+
     st.write("💬 AI Chat")
-    st.write("🎮 3D Game Creator")
-    st.write("🌌 Creative AI")
+    st.write("🎮 Original 3D Game Creator")
+    st.write("🌍 Create Worlds From Scratch")
+    st.write("🚀 Creative AI")
 
     st.divider()
+
     st.caption("⚡ Powered by Groq")
     st.caption("💜 Cosmic AI 2026")
 
-# =====================================
-# WELCOME
-# =====================================
+# =========================================
+# WELCOME SCREEN
+# =========================================
 
 if not st.session_state.messages:
 
     st.markdown("""
     <div class="welcome">
-        <div style="font-size:75px;">🌌</div>
+        <div style="font-size:80px;">🌌</div>
         <h1>COSMIC AI</h1>
         <p>Your imagination. Your universe.</p>
         <p>✨ What would you like to create today?</p>
     </div>
     """, unsafe_allow_html=True)
 
-# =====================================
+# =========================================
 # CHAT
-# =====================================
+# =========================================
 
 st.markdown("## 💬 Chat with Cosmic AI")
 
@@ -213,13 +243,19 @@ if prompt:
             response = client.chat.completions.create(
                 model=MODEL,
                 messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {
+                        "role": "system",
+                        "content": SYSTEM_PROMPT
+                    },
                     *st.session_state.messages[-10:]
                 ],
-                max_completion_tokens=1000
+                max_completion_tokens=1200
             )
 
-            answer = response.choices[0].message.content or "Sorry, I couldn't answer."
+            answer = response.choices[0].message.content
+
+            if not answer:
+                answer = "Sorry! I couldn't generate an answer."
 
             st.markdown(answer)
 
@@ -231,44 +267,53 @@ if prompt:
         except Exception as error:
             st.error(f"Cosmic AI error: {error}")
 
-# =====================================
+# =========================================
 # GAME CREATOR
-# =====================================
+# =========================================
 
 st.divider()
 
 st.markdown("""
-<div class="game-heading">🎮 COSMIC GAME CREATOR</div>
+<div class="game-heading">
+    🎮 COSMIC GAME CREATOR
+</div>
+
 <p style="text-align:center;color:#E4D5FF;">
-Describe your dream game and let Cosmic AI build it!
+Create completely original games from your imagination.
+Cosmic AI builds them from scratch!
 </p>
 """, unsafe_allow_html=True)
 
 with st.form("cosmic_game_form"):
 
     game_prompt = st.text_area(
-        "✨ Describe your 3D game",
-        placeholder="Create a 3D game with a blue ball that collects golden coins...",
-        height=120
+        "✨ Describe your dream game",
+        placeholder=(
+            "Example: Create an original 3D open-world "
+            "adventure game with a futuristic city, "
+            "a flying character, missions and enemies."
+        ),
+        height=140
     )
 
     create_game = st.form_submit_button(
-        "🚀 CREATE MY 3D GAME",
+        "🚀 CREATE MY GAME FROM SCRATCH",
         use_container_width=True
     )
 
-# =====================================
-# GENERATE GAME
-# =====================================
+# =========================================
+# GAME GENERATION
+# =========================================
 
 if create_game:
 
     if not game_prompt.strip():
-        st.warning("Please describe your game first!")
+
+        st.warning("Describe your game first!")
 
     else:
 
-        with st.spinner("🌌 Cosmic AI is building your game..."):
+        with st.spinner("🌌 Cosmic AI is inventing and building your game..."):
 
             try:
 
@@ -278,45 +323,71 @@ if create_game:
                         {
                             "role": "system",
                             "content": """
-You are an expert 3D browser game developer.
+You are COSMIC GAME ENGINE, an expert independent game developer.
 
-Create a complete, working 3D game using HTML, CSS, JavaScript and Three.js r128.
+YOUR JOB:
+Create a complete, original, playable browser game from scratch.
 
-Three.js CDN:
+You are NOT limited to templates or existing game designs.
+
+INVENT EVERYTHING FROM THE USER'S DESCRIPTION:
+- Original game mechanics
+- Characters
+- Enemies
+- 3D environments
+- Worlds
+- Levels
+- Missions
+- Obstacles
+- Rewards
+- Scoring
+- Controls
+- Animations
+
+TECHNOLOGY:
+HTML5, CSS, JavaScript and Three.js r128.
+
+THREE.JS CDN:
 https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
 
-CRITICAL START BUTTON RULES:
+MANDATORY GAME FEATURES:
 
-1. Create a button with id="startButton".
-2. Create a function named startGame().
-3. Use:
-   document.getElementById("startButton").addEventListener("click", startGame);
-4. Do not use inline onclick attributes.
-5. Make sure the button exists before adding the event listener.
-6. The startGame function must actually start the game loop.
-7. Make sure the game loop uses requestAnimationFrame.
-8. Do not hide the start button until the game is ready.
-9. Include a restart button with a working event listener.
-10. Include keyboard controls.
-11. Include a score counter.
-12. Include visible instructions.
-13. Include a real 3D scene, camera, lighting and objects.
-14. Handle browser resizing.
-15. Display a visible error if Three.js fails to load.
+1. Return a complete HTML document.
+2. Create an actual 3D scene.
+3. Include camera, lighting and 3D objects.
+4. Create an attractive game interface.
+5. Add a START GAME button with id="startButton".
+6. Attach its click event using addEventListener.
+7. Create a real startGame() function.
+8. The start button must start the game loop.
+9. Use requestAnimationFrame for animation.
+10. Add working keyboard controls.
+11. Include a score system.
+12. Add a restart button with a working event listener.
+13. Make the game playable.
+14. Handle window resizing.
+15. Wait for Three.js to load before initializing the game.
+16. Display an error if Three.js cannot load.
+17. Do not hide the start button before the game is ready.
+18. Do not use inline onclick attributes.
+19. Do not return a picture or description instead of a game.
+20. Do not return placeholder code.
 
 IMPORTANT:
-- Return a complete HTML document.
-- Include all CSS and JavaScript.
-- Do not return placeholders.
-- Do not use Python or Streamlit.
-- Do not use Markdown fences.
-- Make the game playable, not just an illustration.
-- Return ONLY HTML.
+The user expects an original game, not a reused fixed game template.
+
+Build the complete game using your own generated HTML, CSS and JavaScript.
+
+Return ONLY the HTML document.
+Do not use Markdown code fences.
 """
                         },
                         {
                             "role": "user",
-                            "content": "Build this game: " + game_prompt
+                            "content": (
+                                "Invent and build this original game completely "
+                                "from scratch: " + game_prompt
+                            )
                         }
                     ],
                     max_completion_tokens=6000
@@ -326,7 +397,7 @@ IMPORTANT:
                     game_response.choices[0].message.content or ""
                 ).strip()
 
-                # Remove Markdown code fences
+                # Remove Markdown fences
 
                 generated_game = re.sub(
                     r"^```(?:html)?\s*",
@@ -341,7 +412,7 @@ IMPORTANT:
                     generated_game
                 ).strip()
 
-                # Find the HTML document if extra text exists
+                # Extract HTML if extra text exists
 
                 match = re.search(
                     r"<!DOCTYPE html|<html",
@@ -352,25 +423,32 @@ IMPORTANT:
                 if match:
                     generated_game = generated_game[match.start():]
 
-                # Wrap fragments in HTML
+                # Wrap HTML fragments
 
                 if "<html" not in generated_game.lower():
 
                     generated_game = (
-                        "<!DOCTYPE html><html><head>"
+                        "<!DOCTYPE html>"
+                        "<html>"
+                        "<head>"
                         "<meta charset='UTF-8'>"
-                        "<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
-                        "</head><body>"
+                        "<meta name='viewport' "
+                        "content='width=device-width, initial-scale=1.0'>"
+                        "<title>Cosmic Original Game</title>"
+                        "</head>"
+                        "<body>"
                         + generated_game +
-                        "</body></html>"
+                        "</body>"
+                        "</html>"
                     )
 
-                # Check that code contains JavaScript
+                # Validate JavaScript
 
                 if "<script" not in generated_game.lower():
 
                     st.error(
-                        "Cosmic AI did not generate JavaScript. Please try again."
+                        "Cosmic AI did not generate playable JavaScript. "
+                        "Please try another description."
                     )
 
                 else:
@@ -378,21 +456,28 @@ IMPORTANT:
                     st.session_state.game_code = generated_game
                     st.session_state.game_prompt = game_prompt
 
-                    st.success("🎉 Your game has been created!")
+                    st.success(
+                        "🎉 Your original game has been created!"
+                    )
 
             except Exception as error:
+
                 st.error(f"Game creation error: {error}")
 
-# =====================================
+# =========================================
 # DISPLAY GAME
-# =====================================
+# =========================================
 
 if st.session_state.game_code:
 
     st.divider()
-    st.markdown("## 🕹️ YOUR GAME")
 
-    st.caption("Game: " + st.session_state.game_prompt)
+    st.markdown("## 🕹️ YOUR ORIGINAL GAME")
+
+    st.caption(
+        "Created from scratch: "
+        + st.session_state.game_prompt
+    )
 
     components.html(
         st.session_state.game_code,
@@ -400,19 +485,21 @@ if st.session_state.game_code:
         scrolling=True
     )
 
-    if st.button("🔄 CREATE ANOTHER GAME", use_container_width=True):
+    if st.button(
+        "🔄 CREATE ANOTHER ORIGINAL GAME",
+        use_container_width=True
+    ):
 
         st.session_state.game_code = ""
         st.session_state.game_prompt = ""
         st.rerun()
 
-# =====================================
+# =========================================
 # FOOTER
-# =====================================
+# =========================================
 
 st.markdown("""
 <p style="text-align:center;color:#D0B5F5;padding:20px;">
 🌌 COSMIC AI • Explore Your Universe ✨
 </p>
 """, unsafe_allow_html=True)
-
