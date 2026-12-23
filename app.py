@@ -553,3 +553,123 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+
+# =====================================
+# COSMIC AI - 3D GAME CREATOR
+# =====================================
+
+st.divider()
+
+st.markdown("""
+<h1 style="text-align:center;color:#D9B8FF;">
+    🎮 COSMIC GAME CREATOR
+</h1>
+<p style="text-align:center;color:#E4D5FF;">
+    Describe your dream game. Cosmic AI will build it!
+</p>
+""", unsafe_allow_html=True)
+
+if "cosmic_game_code" not in st.session_state:
+    st.session_state.cosmic_game_code = ""
+
+game_prompt = st.text_area(
+    "✨ What game do you want to create?",
+    placeholder=(
+        "Example: Create a 3D racing game with "
+        "sports cars, a city and obstacles..."
+    ),
+    height=120,
+    key="cosmic_game_prompt"
+)
+
+if st.button("🚀 CREATE MY 3D GAME", use_container_width=True):
+
+    if not game_prompt.strip():
+        st.warning("Describe your game first!")
+    else:
+        with st.spinner("🌌 Cosmic AI is building your game..."):
+
+            try:
+                game_response = client.chat.completions.create(
+                    model="openai/gpt-oss-20b",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": """
+You are Cosmic AI's expert 3D game developer.
+
+Create complete, playable browser games using HTML,
+CSS, JavaScript and Three.js.
+
+Requirements:
+- Return ONLY complete HTML code.
+- Use Three.js from its public CDN.
+- Include all CSS and JavaScript in the HTML.
+- Create an actual interactive 3D game.
+- Include keyboard controls.
+- Add a visible start or restart button.
+- Make the game fit inside a browser window.
+- Make controls and instructions visible.
+- Make the game fun and visually attractive.
+- Do not use Python or Streamlit inside the game.
+- Do not include Markdown code fences.
+- Never leave unfinished placeholder code.
+"""
+                        },
+                        {
+                            "role": "user",
+                            "content": (
+                                "Build this playable 3D game: "
+                                + game_prompt
+                            )
+                        }
+                    ],
+                    max_completion_tokens=4000
+                )
+
+                generated_game = (
+                    game_response.choices[0].message.content or ""
+                )
+
+                generated_game = generated_game.strip()
+
+                if generated_game.startswith("```"):
+                    generated_game = generated_game.split("\n", 1)[-1]
+                    generated_game = generated_game.rsplit("```", 1)[0]
+
+                if "<html" not in generated_game.lower():
+                    st.error("Cosmic AI couldn't generate a complete game. Try again.")
+                else:
+                    st.session_state.cosmic_game_code = generated_game
+                    st.success("Your game has been created!")
+
+            except Exception as error:
+                st.error(f"Game creation error: {error}")
+
+
+# =====================================
+# PLAY GENERATED GAME
+# =====================================
+
+if st.session_state.cosmic_game_code:
+
+    st.markdown("### 🕹️ YOUR GAME IS READY!")
+
+    st.components.v1.html(
+        st.session_state.cosmic_game_code,
+        height=650,
+        scrolling=True
+    )
+
+    if st.button("🔄 Create Another Game", use_container_width=True):
+        st.session_state.cosmic_game_code = ""
+        st.rerun()
+
+
+
+
+
+
+
+
+
