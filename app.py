@@ -12,7 +12,7 @@ import streamlit.components.v1 as components
 # =====================================
 
 st.set_page_config(
-    page_title="cosmo AI",
+    page_title="Anything AI",
     page_icon="🤖",
     layout="wide"
 )
@@ -44,7 +44,7 @@ if "pending_prompt" not in st.session_state:
     st.session_state.pending_prompt = None
 
 # =====================================
-# VOICE CONTROL
+# STOP VOICE
 # =====================================
 
 def stop_voice():
@@ -68,11 +68,7 @@ def speak_answer(answer):
     html = f"""
     <!DOCTYPE html>
     <html>
-    <body style="
-        margin:0;
-        background:transparent;
-        font-family:Arial;
-    ">
+    <body style="margin:0;background:transparent;font-family:Arial;">
 
     <button id="speak" style="
         background:linear-gradient(90deg,#873FE0,#4D55DB);
@@ -85,13 +81,9 @@ def speak_answer(answer):
         cursor:pointer;
     ">🔊 Play Again</button>
 
-    <p id="status" style="
-        color:#D9B8FF;
-        font-size:12px;
-    "></p>
+    <p id="status" style="color:#D9B8FF;font-size:12px;"></p>
 
     <script>
-
     const answer = {safe_text};
     const synth = window.speechSynthesis;
 
@@ -102,20 +94,10 @@ def speak_answer(answer):
         const voices = synth.getVoices();
 
         const femaleNames = [
-            "aria",
-            "jenny",
-            "zira",
-            "samantha",
-            "ava",
-            "susan",
-            "hazel",
-            "sonia",
-            "michelle",
-            "karen",
-            "victoria",
-            "eva",
-            "natasha",
-            "google uk english female",
+            "aria", "jenny", "zira", "samantha",
+            "ava", "susan", "hazel", "sonia",
+            "michelle", "karen", "victoria",
+            "eva", "natasha", "google uk english female",
             "female"
         ];
 
@@ -134,14 +116,11 @@ def speak_answer(answer):
         synth.cancel();
 
         const voice = findFemaleVoice();
-
         const status = document.getElementById("status");
 
         if (!voice) {{
-
             status.textContent =
                 "No recognized female-sounding English voice found.";
-
             return;
         }}
 
@@ -179,9 +158,7 @@ def speak_answer(answer):
         findFemaleVoice();
     }};
 
-    setTimeout(function() {{
-        speak();
-    }}, 1200);
+    setTimeout(speak, 1200);
 
     window.addEventListener("pagehide", function() {{
         synth.cancel();
@@ -194,16 +171,11 @@ def speak_answer(answer):
     }});
 
     </script>
-
     </body>
     </html>
     """
 
-    components.html(
-        html,
-        height=75,
-        scrolling=False
-    )
+    components.html(html, height=75, scrolling=False)
 
 
 # =====================================
@@ -235,8 +207,6 @@ st.markdown("""
     color: white !important;
 }
 
-/* CHAT BUBBLES */
-
 [data-testid="stChatMessage"] {
     background: white !important;
     border: 2px solid #D8C5FF !important;
@@ -257,8 +227,6 @@ st.markdown("""
     color: black !important;
     -webkit-text-fill-color: black !important;
 }
-
-/* CHAT INPUT */
 
 [data-testid="stChatInput"] {
     background: #251342 !important;
@@ -284,8 +252,6 @@ st.markdown("""
     -webkit-text-fill-color: #D6C3F5 !important;
 }
 
-/* BUTTONS */
-
 .stButton > button {
     background: linear-gradient(
         90deg, #873FE0, #4D55DB
@@ -299,8 +265,6 @@ st.markdown("""
 .stButton > button * {
     color: white !important;
 }
-
-/* WELCOME */
 
 .welcome {
     text-align: center;
@@ -323,8 +287,6 @@ st.markdown("""
     font-size: 18px;
 }
 
-/* FOOTER */
-
 .footer {
     text-align: center;
     color: #D0B5F5;
@@ -337,24 +299,61 @@ st.markdown("""
 
 
 # =====================================
+# AI IDENTITY
+# =====================================
+
+SYSTEM_PROMPT = """
+You are Anything AI, a friendly, cheerful and intelligent AI assistant.
+
+IDENTITY AND CREATOR:
+
+You are the AI assistant called Anything AI.
+
+You were created by the creator and owner of the Anything AI project.
+
+If someone asks:
+- Who created you?
+- Who made you?
+- Who owns you?
+- Who is your developer?
+- Which team built you?
+
+Answer:
+"I was created by the creator of Anything AI!"
+
+Never claim that GPT-4, OpenAI, or a GPT-4 tech team created Anything AI.
+
+Do not invent or guess the creator's personal name.
+
+Be honest that you use Groq to access the AI model when someone asks about your technology.
+
+PERSONALITY:
+
+Be friendly, warm, cheerful and intelligent.
+Speak naturally and conversationally.
+Be helpful, patient and encouraging.
+Explain complicated things simply.
+Never pretend to know something you do not know.
+"""
+
+
+# =====================================
 # SIDEBAR
 # =====================================
 
 with st.sidebar:
 
-    st.markdown("# 🤖 cosmo AI")
+    st.markdown("# 🤖 Anything AI")
     st.caption("Your personal AI assistant")
 
     st.divider()
 
     if st.button("＋ New Chat", use_container_width=True):
-
         st.session_state.messages = []
         st.session_state.pending_prompt = None
         st.rerun()
 
     if st.button("🗑 Clear Chat", use_container_width=True):
-
         st.session_state.messages = []
         st.session_state.pending_prompt = None
         st.rerun()
@@ -373,7 +372,6 @@ with st.sidebar:
     st.caption("🎤 Voice input enabled")
     st.caption("👩 Friendly female voice selection")
     st.caption("🔊 Automatic voice replies")
-    st.caption("⏹ Voice interruption enabled")
     st.caption("⚡ Powered by Groq")
     st.caption("🌌 Anything AI 2026")
 
@@ -387,7 +385,7 @@ if not st.session_state.messages:
     st.markdown("""
     <div class="welcome">
         <div class="logo">🤖</div>
-        <h1>cosmo AI</h1>
+        <h1>ANYTHING AI</h1>
         <p>Your imagination. Your questions. Your AI.</p>
         <p>✨ What would you like to explore today?</p>
     </div>
@@ -423,7 +421,7 @@ if not st.session_state.messages:
 
 else:
 
-    st.markdown("# ✨ cosmo AI")
+    st.markdown("# ✨ Anything AI")
     st.caption("Your ideas. Your questions. One AI.")
 
 
@@ -441,7 +439,7 @@ for message in st.session_state.messages:
 # MICROPHONE
 # =====================================
 
-st.markdown("### 🎤 Talk to cosmo AI")
+st.markdown("### 🎤 Talk to Anything AI")
 st.caption("Press Start, speak, then press Stop.")
 
 voice_text = None
@@ -454,7 +452,7 @@ try:
         stop_prompt="⏹️ Stop recording",
         just_once=True,
         use_container_width=True,
-        key="cosmo_ai_microphone"
+        key="anything_ai_microphone"
     )
 
 except Exception:
@@ -468,7 +466,7 @@ except Exception:
 # CHAT INPUT
 # =====================================
 
-typed_prompt = st.chat_input("Message cosmo AI...")
+typed_prompt = st.chat_input("Message Anything AI...")
 
 
 # =====================================
@@ -516,16 +514,7 @@ if prompt:
                 stream = client.chat.completions.create(
                     model="openai/gpt-oss-20b",
                     messages=[
-                        {
-                            "role": "system",
-                            "content": (
-                                "You are cosmo AI, a friendly, "
-                                "cheerful and intelligent assistant. "
-                                "Speak warmly and naturally. "
-                                "Use clear conversational language. "
-                                "Be helpful and never sound robotic."
-                            )
-                        },
+                        {"role": "system", "content": SYSTEM_PROMPT},
                         *st.session_state.messages[-10:]
                     ],
                     max_completion_tokens=500,
@@ -562,6 +551,6 @@ if prompt:
 
 st.markdown("""
 <div class="footer">
-    cosmo AI • Built for curiosity ✨
+    ANYTHING AI • Built for curiosity ✨
 </div>
 """, unsafe_allow_html=True)
