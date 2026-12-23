@@ -76,7 +76,7 @@ Explain things clearly.
 """
 
 # ==========================================
-# PAGE DESIGN
+# PURPLE DESIGN
 # ==========================================
 
 st.markdown("""
@@ -355,7 +355,7 @@ TECHNOLOGY:
 - CSS
 - JavaScript
 - Three.js version r128 from:
-  https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
 
 IMPORTANT RULES:
 
@@ -366,21 +366,18 @@ IMPORTANT RULES:
 5. Create the 3D scene, camera and renderer.
 6. Create actual 3D objects.
 7. Include a visible START GAME button.
-8. Make the Start button work.
+8. Make the Start button actually work.
 9. Include keyboard controls.
 10. Include a score counter.
 11. Include a working restart button.
-12. Show instructions on the screen.
+12. Show instructions on screen.
 13. Handle window resizing.
-14. Display an error message if Three.js fails to load.
+14. Display an error if Three.js fails to load.
 15. Do not use Python or Streamlit in the game.
 16. Do not return placeholder code.
 17. Do not return Markdown code fences.
 
 The game must actually be playable.
-
-For example, a racing game must have a moving
-player car, obstacles, movement controls and scoring.
 
 Return ONLY the complete HTML document.
 """
@@ -400,7 +397,7 @@ Return ONLY the complete HTML document.
                     game_response.choices[0].message.content or ""
                 ).strip()
 
-                # Remove Markdown code fences if present
+                # Remove Markdown fences
                 generated_game = re.sub(
                     r"^```(?:html)?\s*",
                     "",
@@ -414,15 +411,33 @@ Return ONLY the complete HTML document.
                     generated_game
                 ).strip()
 
-                # Check generated HTML
+                # Accept HTML fragments too
+                if "<html" not in generated_game.lower():
+
+                    generated_game = (
+                        "<!DOCTYPE html>"
+                        "<html>"
+                        "<head>"
+                        "<meta charset='UTF-8'>"
+                        "<meta name='viewport' "
+                        "content='width=device-width, initial-scale=1.0'>"
+                        "<title>Cosmic Game</title>"
+                        "</head>"
+                        "<body>"
+                        + generated_game +
+                        "</body>"
+                        "</html>"
+                    )
+
                 if (
-                    "<html" not in generated_game.lower()
-                    or "<script" not in generated_game.lower()
+                    "<script" not in generated_game.lower()
+                    or "javascript" not in generated_game.lower()
+                    and "three" not in generated_game.lower()
                 ):
 
                     st.error(
-                        "Cosmic AI did not generate a complete game. "
-                        "Please try again with a simpler description."
+                        "The AI did not generate playable JavaScript. "
+                        "Try a simpler game description."
                     )
 
                 else:
@@ -475,7 +490,6 @@ st.markdown("""
     🌌 COSMIC AI • Explore Your Universe ✨
 </div>
 """, unsafe_allow_html=True)
-
 
 
 
