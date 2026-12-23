@@ -12,7 +12,7 @@ import streamlit.components.v1 as components
 # =====================================
 
 st.set_page_config(
-    page_title="Anything AI",
+    page_title="COSMIC AI",
     page_icon="🤖",
     layout="wide"
 )
@@ -303,13 +303,13 @@ st.markdown("""
 # =====================================
 
 SYSTEM_PROMPT = """
-You are Anything AI, a friendly, cheerful and intelligent AI assistant.
+You are COSMIC AI, a friendly, cheerful and intelligent AI assistant.
 
 IDENTITY AND CREATOR:
 
-You are the AI assistant called Anything AI.
+You are the AI assistant called COSMIC AI.
 
-You were created by the creator and owner of the Anything AI project.
+You were created by the creator and owner of the COSMIC AI project.
 
 If someone asks:
 - Who created you?
@@ -319,11 +319,9 @@ If someone asks:
 - Which team built you?
 
 Answer:
-"I was created by the creator of Anything AI!"
+"I was created by Talha Nauman."
+Never claim that GPT-4, OpenAI, or a GPT-4 tech team created COSMIC AI.
 
-Never claim that GPT-4, OpenAI, or a GPT-4 tech team created Anything AI.
-
-Do not invent or guess the creator's personal name.
 
 Be honest that you use Groq to access the AI model when someone asks about your technology.
 
@@ -343,7 +341,7 @@ Never pretend to know something you do not know.
 
 with st.sidebar:
 
-    st.markdown("# 🤖 Anything AI")
+    st.markdown("# 🤖 COSMIC AI")
     st.caption("Your personal AI assistant")
 
     st.divider()
@@ -363,7 +361,7 @@ with st.sidebar:
     st.markdown("### ✨ About")
 
     st.write(
-        "Anything AI is your friendly AI assistant. "
+        "COSMIC AI is your friendly AI assistant. "
         "Ask questions, learn, explore and create!"
     )
 
@@ -373,7 +371,7 @@ with st.sidebar:
     st.caption("👩 Friendly female voice selection")
     st.caption("🔊 Automatic voice replies")
     st.caption("⚡ Powered by Groq")
-    st.caption("🌌 Anything AI 2026")
+    st.caption("🌌 COSMIC AI 2026")
 
 
 # =====================================
@@ -385,7 +383,7 @@ if not st.session_state.messages:
     st.markdown("""
     <div class="welcome">
         <div class="logo">🤖</div>
-        <h1>ANYTHING AI</h1>
+        <h1>COSMIC AI</h1>
         <p>Your imagination. Your questions. Your AI.</p>
         <p>✨ What would you like to explore today?</p>
     </div>
@@ -421,7 +419,7 @@ if not st.session_state.messages:
 
 else:
 
-    st.markdown("# ✨ Anything AI")
+    st.markdown("# ✨ COSMIC AI")
     st.caption("Your ideas. Your questions. One AI.")
 
 
@@ -439,7 +437,7 @@ for message in st.session_state.messages:
 # MICROPHONE
 # =====================================
 
-st.markdown("### 🎤 Talk to Anything AI")
+st.markdown("### 🎤 Talk to COSMIC AI")
 st.caption("Press Start, speak, then press Stop.")
 
 voice_text = None
@@ -452,7 +450,7 @@ try:
         stop_prompt="⏹️ Stop recording",
         just_once=True,
         use_container_width=True,
-        key="anything_ai_microphone"
+        key="cosmic_ai_microphone"
     )
 
 except Exception:
@@ -466,7 +464,7 @@ except Exception:
 # CHAT INPUT
 # =====================================
 
-typed_prompt = st.chat_input("Message Anything AI...")
+typed_prompt = st.chat_input("Message COSMIC AI...")
 
 
 # =====================================
@@ -551,6 +549,7 @@ if prompt:
 
 st.markdown("""
 <div class="footer">
-    ANYTHING AI • Built for curiosity ✨
+    COSMIC AI • Built for curiosity ✨
 </div>
 """, unsafe_allow_html=True)
+
